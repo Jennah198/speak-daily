@@ -7,10 +7,12 @@ import { useState } from "react";
 import { SectionLabel } from "@/components/app-shell";
 import { Recorder, type Recording } from "@/components/recorder";
 import { TopicCard } from "@/components/topic-card";
+import { TopicHelp } from "@/components/topic-help";
 import { readSkip, topicForDate, writeSkip } from "@/lib/daily";
 import { formatDay, formatDuration } from "@/lib/dates";
 import { listSessions, newId, saveSession } from "@/lib/db";
 import { useSettings } from "@/lib/settings";
+import { useCaptions } from "@/lib/use-captions";
 import { useLive } from "@/lib/use-live";
 import { useToday } from "@/lib/use-today";
 
@@ -23,15 +25,17 @@ export default function HomePage() {
 function Today({ today }: { today: string }) {
   const settings = useSettings();
   const [skip, setSkip] = useState(() => readSkip(today));
-  const [justSaved, setJustSaved] = useState(false);
+  const [savedId, setSavedId] = useState<string | null>(null);
+  const captions = useCaptions(settings.transcribe);
   const topic = topicForDate(today, skip);
 
   const todays = useLive(async () => (await listSessions()).filter((s) => s.date === today && s.kind === "topic"), [today]);
 
   async function save(rec: Recording) {
+    const id = newId();
     await saveSession(
       {
-        id: newId(),
+        id,
         kind: "topic",
         date: today,
         createdAt: Date.now(),
@@ -41,13 +45,14 @@ function Today({ today }: { today: string }) {
         durationSec: Math.max(1, Math.round(rec.durationSec)),
         mimeType: rec.mimeType,
         video: rec.video,
-        transcript: "",
+        transcript: captions.text,
         notes: "",
         corrections: [],
       },
       rec.blob,
     );
-    setJustSaved(true);
+    captions.reset();
+    setSavedId(id);
   }
 
   return (
@@ -60,6 +65,7 @@ function Today({ today }: { today: string }) {
           setSkip(skip + 1);
         }}
       />
+      <TopicHelp category={topic.category} />
 
       <section className="flex flex-col gap-4 border-t pt-6">
         <SectionLabel>Speak</SectionLabel>
@@ -72,10 +78,25 @@ function Today({ today }: { today: string }) {
           video={settings.mode === "video"}
           targetSeconds={settings.targetMinutes * 60}
           onSave={save}
+          onStart={() => {
+            setSavedId(null);
+            captions.start();
+          }}
+          onStop={captions.stop}
         />
-        {justSaved && (
-          <p className="text-streak flex items-center gap-2 text-sm">
-            <Check className="size-4" /> Saved. Today counts toward your streak.
+        {captions.active && (captions.text || captions.interim) && (
+          <p className="text-muted-foreground max-h-32 overflow-y-auto rounded-lg border p-3 text-sm leading-relaxed">
+            {captions.text} <span className="opacity-60">{captions.interim}</span>
+          </p>
+        )}
+        {savedId && (
+          <p className="flex flex-wrap items-center gap-x-3 gap-y-1 text-sm">
+            <span className="text-streak flex items-center gap-2">
+              <Check className="size-4" /> Saved. Today counts toward your streak.
+            </span>
+            <Link href={`/session?id=${savedId}`} className="underline underline-offset-4">
+              Review it and check your English
+            </Link>
           </p>
         )}
       </section>

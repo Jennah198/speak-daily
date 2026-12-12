@@ -6,6 +6,7 @@ import { useRouter, useSearchParams } from "next/navigation";
 import { Suspense, useState } from "react";
 
 import { MediaPlayer } from "@/components/media-player";
+import { ReviewPanel } from "@/components/review-panel";
 import { Button } from "@/components/ui/button";
 import { formatDay, formatDuration } from "@/lib/dates";
 import { deleteSession, getMedia, getSession } from "@/lib/db";
@@ -100,6 +101,8 @@ function SessionView() {
           </Button>
         )}
       </div>
+
+      <ReviewPanel key={session.id} session={session} />
     </>
   );
 }
