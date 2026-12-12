@@ -1,6 +1,7 @@
 "use client";
 
 import { Check } from "lucide-react";
+import Link from "next/link";
 import { useState } from "react";
 
 import { SectionLabel } from "@/components/app-shell";
@@ -84,12 +85,14 @@ function Today({ today }: { today: string }) {
           <SectionLabel>Today&apos;s sessions</SectionLabel>
           <ul className="divide-y rounded-xl border">
             {todays.map((s) => (
-              <li key={s.id} className="flex items-center gap-3 px-3 py-2.5 text-sm">
-                <span className="text-muted-foreground font-mono text-xs tabular-nums">
-                  {new Date(s.createdAt).toLocaleTimeString(undefined, { hour: "2-digit", minute: "2-digit" })}
-                </span>
-                <span className="min-w-0 flex-1 truncate">{s.title}</span>
-                <span className="text-muted-foreground font-mono text-xs tabular-nums">{formatDuration(s.durationSec)}</span>
+              <li key={s.id}>
+                <Link href={`/session?id=${s.id}`} className="hover:bg-muted/50 flex items-center gap-3 px-3 py-2.5 text-sm">
+                  <span className="text-muted-foreground font-mono text-xs tabular-nums">
+                    {new Date(s.createdAt).toLocaleTimeString(undefined, { hour: "2-digit", minute: "2-digit" })}
+                  </span>
+                  <span className="min-w-0 flex-1 truncate">{s.title}</span>
+                  <span className="text-muted-foreground font-mono text-xs tabular-nums">{formatDuration(s.durationSec)}</span>
+                </Link>
               </li>
             ))}
           </ul>

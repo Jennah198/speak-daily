@@ -4,6 +4,7 @@ import { Flame } from "lucide-react";
 
 import { ActivityGraph } from "@/components/activity-graph";
 import { SectionLabel } from "@/components/app-shell";
+import { HistoryList } from "@/components/history-list";
 import { listSessions } from "@/lib/db";
 import { computeStats, heatmapDays } from "@/lib/streak";
 import { useLive } from "@/lib/use-live";
@@ -52,6 +53,11 @@ export default function ProgressPage() {
       <section className="flex flex-col gap-3">
         <SectionLabel>Activity</SectionLabel>
         <ActivityGraph days={heatmapDays(stats.perDay, today)} today={today} />
+      </section>
+
+      <section className="flex flex-col gap-3">
+        <SectionLabel>History</SectionLabel>
+        <HistoryList sessions={sessions} />
       </section>
     </>
   );
