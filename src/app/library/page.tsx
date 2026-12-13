@@ -3,6 +3,7 @@
 import { SectionLabel } from "@/components/app-shell";
 import { PracticeControls } from "@/components/practice-item";
 import { Button } from "@/components/ui/button";
+import { LipSyncTab, VideosTab } from "@/components/video-library";
 import { listSessions, type Session } from "@/lib/db";
 import { DRILLS, LEVEL_NAME, TWISTERS } from "@/lib/library";
 import { useHashTab } from "@/lib/use-hash-tab";
@@ -11,6 +12,8 @@ import { useLive } from "@/lib/use-live";
 const TABS = [
   ["pronunciation", "Pronunciation"],
   ["twisters", "Tongue twisters"],
+  ["lip-sync", "Lip-sync"],
+  ["videos", "Videos"],
 ] as const;
 type Tab = (typeof TABS)[number][0];
 
@@ -90,6 +93,9 @@ export default function LibraryPage() {
           </ul>
         </section>
       )}
+
+      {tab === "lip-sync" && <LipSyncTab attemptsFor={attemptsFor} />}
+      {tab === "videos" && <VideosTab />}
     </>
   );
 }
