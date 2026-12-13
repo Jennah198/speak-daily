@@ -6,7 +6,7 @@ import type { HeatCell } from "@/lib/streak";
  * ml-road-map profile page. Inline SVG so it scrolls as one piece on a phone.
  * A day that has not happened yet is an outline, so it never reads as a miss.
  */
-const CELL = 11;
+const CELL = 10;
 const GAP = 3;
 const PITCH = CELL + GAP;
 const LEFT = 22;
@@ -38,8 +38,11 @@ export function ActivityGraph({ days, today }: { days: HeatCell[]; today: string
     const first = w === 0 ? week[0] : week.find((c) => parseKey(c.date).getDate() === 1);
     if (!first) continue;
     const x = LEFT + w * PITCH;
+    const label = MONTHS[parseKey(first.date).getMonth()];
     const prev = monthLabels[monthLabels.length - 1];
-    if (!prev || x - prev.x > 28) monthLabels.push({ x, label: MONTHS[parseKey(first.date).getMonth()] });
+    if (!prev || x - prev.x > 28) monthLabels.push({ x, label });
+    // A partial first month is too narrow for a label; the new month wins.
+    else if (monthLabels.length === 1) monthLabels[0] = { x, label };
   }
 
   return (

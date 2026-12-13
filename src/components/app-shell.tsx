@@ -23,7 +23,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
     <>
       <header className="border-b">
         <nav className="mx-auto flex w-full max-w-3xl items-center gap-1 px-4 py-2 text-sm">
-          <Link href="/" className="mr-3 font-mono text-xs tracking-widest uppercase">
+          <Link href="/" className="mr-3 hidden font-mono text-xs tracking-widest uppercase sm:inline">
             Speak Daily
           </Link>
           <div className="-mx-1 flex flex-1 items-center gap-1 overflow-x-auto">

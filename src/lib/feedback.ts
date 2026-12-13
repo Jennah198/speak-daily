@@ -81,16 +81,20 @@ export function splitSentences(text: string): string[] {
 export function checkGrammar(text: string): GrammarHit[] {
   const hits: GrammarHit[] = [];
   for (const sentence of splitSentences(text)) {
+    const found: Omit<GrammarHit, "corrected">[] = [];
+    let corrected = sentence;
     for (const rule of RULES) {
       rule.re.lastIndex = 0;
       let m: RegExpExecArray | null;
       while ((m = rule.re.exec(sentence))) {
         const fix = matchCase(m[0], rule.fix(m));
         if (fix.toLowerCase() === m[0].toLowerCase()) continue;
-        const corrected = sentence.slice(0, m.index) + fix + sentence.slice(m.index + m[0].length);
-        hits.push({ found: m[0], fix, why: rule.why, sentence, corrected });
+        found.push({ found: m[0], fix, why: rule.why, sentence });
       }
     }
+    // The corrected sentence carries every fix found in it, not just one.
+    for (const f of found) corrected = corrected.replace(f.found, f.fix);
+    hits.push(...found.map((f) => ({ ...f, corrected })));
   }
   return hits;
 }
