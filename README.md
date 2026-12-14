@@ -10,7 +10,7 @@ No accounts, no backend, no AI. Everything (recordings included) stays in your b
 
 | Page | What it does |
 | --- | --- |
-| **Today** | One debate topic a day from 80 topics in 12 categories. Every browser gets the same topic on the same date, and no topic repeats until all have come up. It shows a short intro, two opposing views if you get stuck, useful words for the category, and phrases for building an argument. Record yourself with the camera or microphone, with pause, resume, a timer and an optional time target. |
+| **Today** | One debate topic a day from 3,000 topics in 12 categories. Every browser gets the same topic on the same date, and no topic repeats until all 3,000 have come up (about eight years). It shows a short thinking prompt, ways in if you get stuck (80 topics have two hand-written opposing views), useful words for the category, and phrases for building an argument. Record yourself with the camera or microphone, with pause, resume, a timer and an optional time target. |
 | **Progress** | Current streak, longest streak, number of sessions, minutes spoken, a GitHub-style activity graph for the last year, and your full history. |
 | **Session** | Replay, download or delete a recording. Type what you said (or turn on captions) and press *Check my English* to get rule-based grammar fixes, stronger word choices, filler and repetition counts, and words per minute. You can keep your own corrections and notes too. |
 | **Library** | Pronunciation drills (th, ship/sheep, v/w, r/l, -ed endings, word and sentence stress, linking, intonation), 20 tongue twisters, lip-sync clips with a camera mirror, and curated YouTube videos. Each drill can be read aloud by the browser and recorded. |
@@ -60,7 +60,8 @@ The grammar check (`src/lib/feedback.ts`) is a list of about 30 patterns for com
 ```
 src/app/            pages: / progress session library vocabulary settings
 src/components/     recorder, media player, activity graph, review panel, video library…
-src/lib/topics.ts   the topic bank
+src/lib/topics.ts   80 detailed topics + merges the bank
+src/lib/topic-bank/ 2,920 more questions, one file per category
 src/lib/daily.ts    which topic belongs to which date
 src/lib/db.ts       IndexedDB storage
 src/lib/streak.ts   streaks and activity graph data

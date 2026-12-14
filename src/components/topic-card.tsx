@@ -4,7 +4,7 @@ import { Shuffle } from "lucide-react";
 import { useState } from "react";
 
 import { Button } from "@/components/ui/button";
-import type { Topic } from "@/lib/topics";
+import { WAYS_IN, type Topic } from "@/lib/topics";
 
 export function TopicCard({ topic, dateLabel, onSkip }: { topic: Topic; dateLabel: string; onSkip?: () => void }) {
   const [showSides, setShowSides] = useState(false);
@@ -24,7 +24,13 @@ export function TopicCard({ topic, dateLabel, onSkip }: { topic: Topic; dateLabe
       <h1 className="text-3xl font-semibold tracking-tight text-balance sm:text-4xl">{topic.question}</h1>
       <p className="text-muted-foreground max-w-prose leading-relaxed">{topic.intro}</p>
 
-      {showSides ? (
+      {showSides && !topic.sides ? (
+        <ol className="flex list-decimal flex-col gap-1.5 border-t pt-3 pl-5 text-sm leading-relaxed">
+          {WAYS_IN.map((w) => (
+            <li key={w}>{w}</li>
+          ))}
+        </ol>
+      ) : showSides && topic.sides ? (
         <div className="grid gap-3 sm:grid-cols-2">
           {topic.sides.map((side, i) => (
             <div key={i} className="flex flex-col gap-1 border-t pt-3 text-sm">
@@ -36,7 +42,7 @@ export function TopicCard({ topic, dateLabel, onSkip }: { topic: Topic; dateLabe
       ) : (
         <div>
           <Button variant="outline" size="sm" onClick={() => setShowSides(true)}>
-            Stuck? Show two opposing views
+            {topic.sides ? "Stuck? Show two opposing views" : "Stuck? Show some ways in"}
           </Button>
         </div>
       )}

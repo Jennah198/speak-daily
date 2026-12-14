@@ -1,3 +1,5 @@
+import { BANK_QUESTIONS, CATEGORY_PROMPTS } from "./topic-bank";
+
 export const CATEGORIES = [
   "Politics and society",
   "Religion and spirituality",
@@ -21,8 +23,11 @@ export type Topic = {
   question: string;
   /** One or two sentences to get you thinking. Never an answer. */
   intro: string;
-  /** Two opposing starting points. Short on purpose: a direction, not a script. */
-  sides: [string, string];
+  /**
+   * Two opposing starting points. Short on purpose: a direction, not a script.
+   * Only the hand-detailed topics have them; bank topics show general ways in.
+   */
+  sides?: [string, string];
 };
 
 type Row = [id: string, question: string, intro: string, yes: string, no: string];
@@ -134,7 +139,7 @@ const BANK: Record<Category, Row[]> = {
   ],
 };
 
-export const TOPICS: Topic[] = CATEGORIES.flatMap((category) =>
+const DETAILED: Topic[] = CATEGORIES.flatMap((category) =>
   BANK[category].map(([id, question, intro, yes, no]) => ({
     id,
     category,
@@ -143,6 +148,46 @@ export const TOPICS: Topic[] = CATEGORIES.flatMap((category) =>
     sides: [yes, no] as [string, string],
   })),
 );
+
+function slug(text: string) {
+  return text
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-|-$/g, "")
+    .slice(0, 60)
+    .replace(/-$/, "");
+}
+
+/**
+ * Bank topic ids come from the question text, so they stay the same when
+ * questions are added or reordered and saved sessions keep pointing at them.
+ */
+const FROM_BANK: Topic[] = (() => {
+  const seen = new Set(DETAILED.map((t) => t.id));
+  return CATEGORIES.flatMap((category) => {
+    const { prefix, questions } = BANK_QUESTIONS[category];
+    const prompts = CATEGORY_PROMPTS[category];
+    return questions
+      .map((q) => q.trim())
+      .filter(Boolean)
+      .map((question, i) => {
+        let id = `${prefix}-${slug(question)}`;
+        for (let n = 2; seen.has(id); n++) id = `${prefix}-${slug(question)}-${n}`;
+        seen.add(id);
+        return { id, category, question, intro: prompts[i % prompts.length] };
+      });
+  });
+})();
+
+export const TOPICS: Topic[] = [...DETAILED, ...FROM_BANK];
+
+/** General ways into any topic that has no hand-written opposing views. */
+export const WAYS_IN = [
+  "Argue for it, as strongly as you can.",
+  "Now argue against it. What is the best point the other side has?",
+  "Give one real example from your life, your city or your country.",
+  "Finish with your own conclusion, and say how sure you are.",
+];
 
 export function topicById(id: string): Topic | undefined {
   return TOPICS.find((t) => t.id === id);

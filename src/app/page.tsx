@@ -58,6 +58,7 @@ function Today({ today }: { today: string }) {
   return (
     <>
       <TopicCard
+        key={topic.id}
         topic={topic}
         dateLabel={formatDay(today, { weekday: "long", month: "short", day: "numeric" })}
         onSkip={() => {
