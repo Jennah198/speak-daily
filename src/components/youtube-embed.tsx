@@ -1,47 +1,21 @@
-"use client";
-
-import { Play } from "lucide-react";
-import { useState } from "react";
-
 /**
- * YouTube's own embedded player, loaded only when you press play, so a page
- * of videos stays light and YouTube is not contacted until you choose a video.
- * Uses the privacy-enhanced youtube-nocookie.com domain.
+ * YouTube's own embedded player, shown directly on the page so you can watch
+ * and practise without leaving the site. Players further down the page load
+ * only when you scroll to them (loading="lazy"). Uses the privacy-enhanced
+ * youtube-nocookie.com domain. Videos are streamed by YouTube, never copied.
  */
-export function YouTubeEmbed({ id, title }: { id: string; title: string }) {
-  const [on, setOn] = useState(false);
-
-  if (on)
-    return (
-      <iframe
-        src={`https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0&playsinline=1`}
-        title={title}
-        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-        allowFullScreen
-        referrerPolicy="strict-origin-when-cross-origin"
-        className="aspect-video w-full rounded-xl"
-      />
-    );
-
+export function YouTubeEmbed({ id, title, start }: { id: string; title: string; start?: number }) {
+  const params = new URLSearchParams({ rel: "0", playsinline: "1", modestbranding: "1" });
+  if (start) params.set("start", String(start));
   return (
-    <button
-      type="button"
-      onClick={() => setOn(true)}
-      className="group bg-muted relative aspect-video w-full overflow-hidden rounded-xl"
-      aria-label={`Play ${title}`}
-    >
-      {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img
-        src={`https://i.ytimg.com/vi/${id}/hqdefault.jpg`}
-        alt=""
-        loading="lazy"
-        className="size-full object-cover opacity-90 transition-opacity group-hover:opacity-100"
-      />
-      <span className="absolute inset-0 flex items-center justify-center">
-        <span className="flex size-12 items-center justify-center rounded-full bg-black/70 text-white">
-          <Play className="size-5 fill-white" />
-        </span>
-      </span>
-    </button>
+    <iframe
+      src={`https://www.youtube-nocookie.com/embed/${id}?${params}`}
+      title={title}
+      loading="lazy"
+      allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+      allowFullScreen
+      referrerPolicy="strict-origin-when-cross-origin"
+      className="bg-muted aspect-video w-full rounded-xl"
+    />
   );
 }

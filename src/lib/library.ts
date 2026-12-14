@@ -3,30 +3,47 @@
 export type Level = 1 | 2 | 3;
 export const LEVEL_NAME: Record<Level, string> = { 1: "Easier", 2: "Middle", 3: "Harder" };
 
-export type Twister = { id: string; title: string; text: string; focus: string; level: Level };
+export type TwisterVideo = { id: string; title: string; channel: string };
+export type Twister = {
+  id: string;
+  title: string;
+  text: string;
+  focus: string;
+  level: Level;
+  /** A YouTube video teaching this twister, or one that drills the same sounds. */
+  video?: TwisterVideo;
+};
 
 // Shared with the language-journal practice list, plus a few more.
 export const TWISTERS: Twister[] = [
-  { id: "tw-seashells", title: "Seashells", text: "She sells seashells by the seashore.", focus: "s and sh", level: 1 },
-  { id: "tw-peter-piper", title: "Peter Piper", text: "Peter Piper picked a peck of pickled peppers.", focus: "p", level: 1 },
-  { id: "tw-red-lorry", title: "Red lorry", text: "Red lorry, yellow lorry, red lorry, yellow lorry.", focus: "r and l", level: 2 },
+  { id: "tw-seashells", title: "Seashells", text: "She sells seashells by the seashore.", focus: "s and sh", level: 1, video: { id: "0eY0KLWsOV8", title: "She sells seashells: can you say it as quickly as I can?", channel: "Woodward English" } },
+  { id: "tw-peter-piper", title: "Peter Piper", text: "Peter Piper picked a peck of pickled peppers.", focus: "p", level: 1, video: { id: "-SNbS8cc-oE", title: "Tongue twister: Peter Piper picked a peck of pickled peppers", channel: "English Zero" } },
+  { id: "tw-red-lorry", title: "Red lorry", text: "Red lorry, yellow lorry, red lorry, yellow lorry.", focus: "r and l", level: 2, video: { id: "7hXIepNcy5k", title: "Tongue twister: Red lorry, yellow lorry", channel: "English Zero" } },
   { id: "tw-big-black-bug", title: "Big black bug", text: "A big black bug bit a big black bear.", focus: "b and short vowels", level: 1 },
   { id: "tw-ice-cream", title: "Ice cream", text: "I scream, you scream, we all scream for ice cream.", focus: "linking words", level: 1 },
   { id: "tw-fred-ted", title: "Fred and Ted", text: "Fred fed Ted bread, and Ted fed Fred bread.", focus: "f, d and short e", level: 2 },
-  { id: "tw-thinkers", title: "Thinkers", text: "Three thin thinkers were thinking thick, thoughtful thoughts.", focus: "th /θ/", level: 2 },
-  { id: "tw-weather", title: "Weather", text: "Whether the weather is warm, whether the weather is hot, we have to put up with the weather, whether we like it or not.", focus: "w and th /ð/", level: 2 },
+  { id: "tw-thinkers", title: "Thinkers", text: "Three thin thinkers were thinking thick, thoughtful thoughts.", focus: "th /θ/", level: 2, video: { id: "QXmqpeqoL50", title: "Tongue twisters for the th sound", channel: "Easy English" } },
+  { id: "tw-weather", title: "Weather", text: "Whether the weather is warm, whether the weather is hot, we have to put up with the weather, whether we like it or not.", focus: "w and th /ð/", level: 2, video: { id: "HTIiG1Fix9s", title: "Tongue twister for the w and th sounds", channel: "Easy English" } },
   { id: "tw-victor", title: "Victor", text: "Very well, Victor, we will wait while Vivian weaves.", focus: "v and w", level: 2 },
   { id: "tw-unique-ny", title: "Unique New York", text: "Unique New York, you know you need unique New York.", focus: "y and n linking", level: 2 },
   { id: "tw-six-snails", title: "Six snails", text: "Six slippery snails slid slowly seaward.", focus: "s clusters", level: 2 },
   { id: "tw-sheep-ship", title: "Sheep and ship", text: "The sheep on the ship slept in a cheap sheet.", focus: "long ee vs short i", level: 2 },
-  { id: "tw-woodchuck", title: "Woodchuck", text: "How much wood would a woodchuck chuck if a woodchuck could chuck wood?", focus: "w and short oo", level: 2 },
+  { id: "tw-woodchuck", title: "Woodchuck", text: "How much wood would a woodchuck chuck if a woodchuck could chuck wood?", focus: "w and short oo", level: 2, video: { id: "o1Z7ghMn3GU", title: "Can you say these 9 English tongue twisters? (woodchuck, Peter Piper and more)", channel: "Speak English with J & May" } },
   { id: "tw-cream-can", title: "Cream can", text: "How can a clam cram in a clean cream can?", focus: "k and cl / cr", level: 2 },
-  { id: "tw-betty-botter", title: "Betty Botter", text: "Betty Botter bought some butter, but she said the butter's bitter.", focus: "b and t", level: 2 },
-  { id: "tw-thursday", title: "Thursday thieves", text: "The thirty-three thieves thought that they thrilled the throne throughout Thursday.", focus: "th /θ/ and /ð/", level: 3 },
+  { id: "tw-betty-botter", title: "Betty Botter", text: "Betty Botter bought some butter, but she said the butter's bitter.", focus: "b and t", level: 2, video: { id: "xa8nkPkWoWA", title: "Improve your accent: tongue twisters (Betty Botter and more)", channel: "English with Alex · engVid" } },
+  { id: "tw-thursday", title: "Thursday thieves", text: "The thirty-three thieves thought that they thrilled the throne throughout Thursday.", focus: "th /θ/ and /ð/", level: 3, video: { id: "NAiuwpLzl-s", title: "Practise th and s with tongue twisters", channel: "Rachel Homm" } },
   { id: "tw-which-witch", title: "Which witch", text: "Which witch is which? Which wristwatch is a Swiss wristwatch?", focus: "w, ch and clusters", level: 3 },
   { id: "tw-strong-students", title: "Strong students", text: "Stressed students struggled to spread strong strategies across the street.", focus: "consonant clusters (str, spr)", level: 3 },
-  { id: "tw-sixth-sheikh", title: "Sixth sheikh", text: "The sixth sick sheikh's sixth sheep's sick.", focus: "th + s clusters", level: 3 },
+  { id: "tw-sixth-sheikh", title: "Sixth sheikh", text: "The sixth sick sheikh's sixth sheep's sick.", focus: "th + s clusters", level: 3, video: { id: "tNXlBt8GKHQ", title: "TH sound tongue twister, slow to fast", channel: "Easy English Boana" } },
   { id: "tw-irish-wristwatch", title: "Irish wristwatch", text: "I wish to wash my Irish wristwatch.", focus: "sh and r", level: 3 },
+];
+
+/** Longer videos with many tongue twisters, to watch and repeat. All ids checked on YouTube. */
+export const TWISTER_LESSONS: TwisterVideo[] = [
+  { id: "HWZ4s3Xooro", title: "30 English tongue twisters, easy to hard", channel: "English with Max & Sara" },
+  { id: "yHf1PGuTs1M", title: "20 English tongue twisters: practise and improve your pronunciation", channel: "Pronunciation with Emma" },
+  { id: "I4C2LeIx0OM", title: "Tongue twisters to improve your English pronunciation", channel: "Oxford Online English" },
+  { id: "8bQCuqwV-SQ", title: "She sells seashells by the seashore: tongue twister challenge", channel: "BBC Learning English" },
 ];
 
 export type Drill = {

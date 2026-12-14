@@ -1,7 +1,7 @@
 /**
  * Hand-picked YouTube videos, embedded with YouTube's own player and never
  * downloaded. Every id was checked against YouTube's oEmbed endpoint
- * (title and channel below are what it returned) on 2026-12-13.
+ * (title and channel below are what it returned) on 2026-12-13 and 2026-12-14.
  */
 
 export type Video = { id: string; title: string; channel: string; note?: string };
@@ -59,6 +59,30 @@ export const SHADOW_CLIPS: ShadowClip[] = [
     title: "Tongue twisters for clear speech, part 2 (B1–B2 shadowing)",
     channel: "Coffee English",
     how: "Speak along with the host. Watch the lips on p, b and f.",
+  },
+  {
+    id: "-Lf2E_tsuCM",
+    title: "British English pronunciation: shadowing exercises (listen and repeat)",
+    channel: "Pronunciation with Emma",
+    how: "Repeat each sentence straight after Emma. Copy her mouth shape and the way her voice rises and falls.",
+  },
+  {
+    id: "mw0SaUMZsaM",
+    title: "British accent shadowing: To the Lighthouse by Virginia Woolf",
+    channel: "Ashley Howard",
+    how: "A slow literary passage. Read along, then speak with her, matching every pause.",
+  },
+  {
+    id: "NrC-78d4SaU",
+    title: "Shadowing English for pronunciation practice",
+    channel: "Confident English with Kirsty",
+    how: "Follow the step-by-step method in the video: listen, mouth the words, then speak with her.",
+  },
+  {
+    id: "xzfd55HiyWE",
+    title: "300 English shadowing sentences (A1–C2)",
+    channel: "JForrest English",
+    how: "Pick a level that feels a little hard. Pause after each sentence and say it back at the same speed.",
   },
   {
     id: "sN7XGlqwi_Y",

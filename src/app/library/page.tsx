@@ -4,8 +4,9 @@ import { SectionLabel } from "@/components/app-shell";
 import { PracticeControls } from "@/components/practice-item";
 import { Button } from "@/components/ui/button";
 import { LipSyncTab, VideosTab } from "@/components/video-library";
+import { YouTubeEmbed } from "@/components/youtube-embed";
 import { listSessions, type Session } from "@/lib/db";
-import { DRILLS, LEVEL_NAME, TWISTERS } from "@/lib/library";
+import { DRILLS, LEVEL_NAME, TWISTER_LESSONS, TWISTERS } from "@/lib/library";
 import { useHashTab } from "@/lib/use-hash-tab";
 import { useLive } from "@/lib/use-live";
 
@@ -72,7 +73,23 @@ export default function LibraryPage() {
       )}
 
       {tab === "twisters" && (
-        <section className="flex flex-col gap-3">
+        <section className="flex flex-col gap-8">
+          <div className="flex flex-col gap-4">
+            <SectionLabel>Watch, then repeat</SectionLabel>
+            <div className="grid gap-6 sm:grid-cols-2">
+              {TWISTER_LESSONS.map((v) => (
+                <div key={v.id} className="flex flex-col gap-2">
+                  <YouTubeEmbed id={v.id} title={v.title} />
+                  <div className="flex flex-col">
+                    <span className="text-sm leading-snug">{v.title}</span>
+                    <span className="text-muted-foreground text-xs">{v.channel}</span>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          <div className="flex flex-col gap-3">
           <SectionLabel>Start slowly. Speed comes after accuracy.</SectionLabel>
           <ul className="divide-y rounded-xl border">
             {TWISTERS.map((t) => (
@@ -81,6 +98,14 @@ export default function LibraryPage() {
                 <span className="text-muted-foreground text-xs">
                   {t.focus} · {LEVEL_NAME[t.level]}
                 </span>
+                {t.video && (
+                  <div className="flex max-w-md flex-col gap-1">
+                    <YouTubeEmbed id={t.video.id} title={t.video.title} />
+                    <span className="text-muted-foreground text-xs">
+                      {t.video.title} · {t.video.channel}
+                    </span>
+                  </div>
+                )}
                 <PracticeControls
                   refId={t.id}
                   title={t.text}
@@ -91,6 +116,7 @@ export default function LibraryPage() {
               </li>
             ))}
           </ul>
+          </div>
         </section>
       )}
 
