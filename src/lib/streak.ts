@@ -13,14 +13,15 @@ export type Stats = {
 };
 
 /**
- * A day counts when at least one daily-topic session was saved on it.
+ * A day counts when at least one daily-topic session or daily check-in was saved on it.
+ * Practice drills (tongue twisters and so on) don't count.
  * The current streak survives until the end of today: if you practised
  * yesterday but not yet today, it still shows, waiting for today's session.
  */
 export function computeStats(sessions: Session[], today: string): Stats {
   const perDay = new Map<string, { count: number; seconds: number }>();
   let totalSeconds = 0;
-  const topicSessions = sessions.filter((s) => s.kind === "topic");
+  const topicSessions = sessions.filter((s) => s.kind !== "practice");
   for (const s of topicSessions) {
     const d = perDay.get(s.date) ?? { count: 0, seconds: 0 };
     d.count += 1;

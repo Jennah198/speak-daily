@@ -8,6 +8,7 @@ import { SectionLabel } from "@/components/app-shell";
 import { Recorder, type Recording } from "@/components/recorder";
 import { TopicCard } from "@/components/topic-card";
 import { TopicHelp } from "@/components/topic-help";
+import { YouTubeUploadStatus } from "@/components/youtube-upload-status";
 import { readSkip, topicForDate, writeSkip } from "@/lib/daily";
 import { formatDay, formatDuration } from "@/lib/dates";
 import { listSessions, newId, saveSession } from "@/lib/db";
@@ -15,6 +16,7 @@ import { useSettings } from "@/lib/settings";
 import { useCaptions } from "@/lib/use-captions";
 import { useLive } from "@/lib/use-live";
 import { useToday } from "@/lib/use-today";
+import { autoUploadAfterSave } from "@/lib/youtube-upload";
 
 export default function HomePage() {
   const today = useToday();
@@ -53,6 +55,7 @@ function Today({ today }: { today: string }) {
     );
     captions.reset();
     setSavedId(id);
+    autoUploadAfterSave(id, rec.video);
   }
 
   return (
@@ -91,6 +94,7 @@ function Today({ today }: { today: string }) {
           </p>
         )}
         {savedId && (
+          <div className="flex flex-col gap-2">
           <p className="flex flex-wrap items-center gap-x-3 gap-y-1 text-sm">
             <span className="text-streak flex items-center gap-2">
               <Check className="size-4" /> Saved. Today counts toward your streak.
@@ -99,6 +103,8 @@ function Today({ today }: { today: string }) {
               Review it and check your English
             </Link>
           </p>
+          <YouTubeUploadStatus sessionId={savedId} />
+          </div>
         )}
       </section>
 

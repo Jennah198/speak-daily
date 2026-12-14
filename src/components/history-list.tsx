@@ -12,7 +12,7 @@ const PAGE = 20;
 
 export function HistoryList({ sessions }: { sessions: Session[] }) {
   const [shown, setShown] = useState(PAGE);
-  const [filter, setFilter] = useState<"topic" | "practice">("topic");
+  const [filter, setFilter] = useState<"topic" | "checkin" | "practice">("topic");
   const list = sessions.filter((s) => s.kind === filter);
 
   return (
@@ -21,6 +21,7 @@ export function HistoryList({ sessions }: { sessions: Session[] }) {
         {(
           [
             ["topic", "Daily topics"],
+            ["checkin", "Check-ins"],
             ["practice", "Practice drills"],
           ] as const
         ).map(([value, label]) => (
@@ -32,7 +33,11 @@ export function HistoryList({ sessions }: { sessions: Session[] }) {
 
       {list.length === 0 ? (
         <p className="text-muted-foreground text-sm">
-          {filter === "topic" ? "No sessions yet. Your first one is on the Today page." : "No practice recordings yet."}
+          {filter === "topic"
+            ? "No sessions yet. Your first one is on the Today page."
+            : filter === "checkin"
+              ? "No check-ins yet. Answer today's questions on the Check-in page."
+              : "No practice recordings yet."}
         </p>
       ) : (
         <ul className="divide-y rounded-xl border">

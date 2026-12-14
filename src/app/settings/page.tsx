@@ -6,6 +6,7 @@ import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { SectionLabel } from "@/components/app-shell";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
+import { YouTubeSettings } from "@/components/youtube-settings";
 import { exportBackup, exportVocabCsv, importBackup } from "@/lib/backup";
 import { clearEverything } from "@/lib/db";
 import { saveSettings, useSettings } from "@/lib/settings";
@@ -164,6 +165,8 @@ export default function SettingsPage() {
           />
         </Row>
       </section>
+
+      <YouTubeSettings />
 
       <section className="flex flex-col gap-4">
         <SectionLabel>Your data</SectionLabel>

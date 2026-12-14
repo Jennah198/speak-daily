@@ -7,6 +7,7 @@ import { Suspense, useState } from "react";
 
 import { MediaPlayer } from "@/components/media-player";
 import { ReviewPanel } from "@/components/review-panel";
+import { YouTubeUploadStatus } from "@/components/youtube-upload-status";
 import { Button } from "@/components/ui/button";
 import { formatDay, formatDuration } from "@/lib/dates";
 import { deleteSession, getMedia, getSession } from "@/lib/db";
@@ -67,6 +68,13 @@ function SessionView() {
         </p>
         <h1 className="text-2xl font-semibold tracking-tight text-balance">{session.title}</h1>
         <p className="text-muted-foreground text-sm">{formatDuration(session.durationSec)} spoken</p>
+        {session.prompts && session.prompts.length > 0 && (
+          <ol className="mt-2 flex list-decimal flex-col gap-1 pl-5 text-sm">
+            {session.prompts.map((p) => (
+              <li key={p}>{p}</li>
+            ))}
+          </ol>
+        )}
       </header>
 
       {media ? (
@@ -101,6 +109,8 @@ function SessionView() {
           </Button>
         )}
       </div>
+
+      <YouTubeUploadStatus sessionId={session.id} showSetupHint />
 
       <ReviewPanel key={session.id} session={session} />
     </>

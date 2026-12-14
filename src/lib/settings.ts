@@ -12,6 +12,12 @@ export type Settings = {
   transcribe: boolean;
   /** Optional YouTube Data API key for searching videos in the library. */
   youtubeKey: string;
+  /** OAuth client id for uploading to the user's own channel. Falls back to NEXT_PUBLIC_GOOGLE_CLIENT_ID. */
+  youtubeClientId: string;
+  /** Visibility of uploaded videos. Public unless the user changes it. */
+  youtubePrivacy: "public" | "unlisted" | "private";
+  /** Upload each saved video recording automatically once YouTube is connected. */
+  youtubeAutoUpload: boolean;
 };
 
 export const DEFAULT_SETTINGS: Settings = {
@@ -19,6 +25,9 @@ export const DEFAULT_SETTINGS: Settings = {
   targetMinutes: 2,
   transcribe: false,
   youtubeKey: "",
+  youtubeClientId: "",
+  youtubePrivacy: "public",
+  youtubeAutoUpload: true,
 };
 
 const KEY = "settings";

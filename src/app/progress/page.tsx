@@ -31,8 +31,8 @@ export default function ProgressPage() {
           {stats.doneToday
             ? "Today is done. See you tomorrow."
             : stats.current > 0
-              ? "Record today's topic to keep your streak going."
-              : "Record today's topic to start a streak."}
+              ? "Record today's topic or check-in to keep your streak going."
+              : "Record today's topic or check-in to start a streak."}
         </p>
       </header>
 

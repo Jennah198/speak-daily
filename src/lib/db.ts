@@ -11,7 +11,7 @@
  *   links     YouTube videos the user added to the library
  */
 
-export type SessionKind = "topic" | "practice";
+export type SessionKind = "topic" | "checkin" | "practice";
 
 export type Correction = {
   id: string;
@@ -37,6 +37,11 @@ export type Session = {
   transcript: string;
   notes: string;
   corrections: Correction[];
+  /** The questions asked, for a daily check-in. */
+  prompts?: string[];
+  /** Set once the video has been uploaded to the user's YouTube channel. */
+  youtubeId?: string;
+  youtubePrivacy?: "public" | "unlisted" | "private";
 };
 
 export type VocabEntry = {

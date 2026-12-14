@@ -8,6 +8,7 @@ import { cn } from "@/lib/utils";
 
 const LINKS = [
   ["/", "Today"],
+  ["/check-in", "Check-in"],
   ["/progress", "Progress"],
   ["/library", "Library"],
   ["/vocabulary", "Vocabulary"],
@@ -49,7 +50,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
         {children}
       </main>
       <footer className="text-muted-foreground mx-auto w-full max-w-3xl px-4 pb-8 text-xs">
-        Everything you record stays in this browser. Nothing is uploaded.
+        Everything you record stays in this browser. Nothing is uploaded unless you connect your YouTube channel.
       </footer>
     </>
   );
